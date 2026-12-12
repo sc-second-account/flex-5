@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="flex.css">
+</head>
+<body>
+    <h1>Flex cheatsheet</h1>
+
+    <pre>
+        <code>
+    &lt;div&gt;
+        &lt;div class=&quot;row&quot;&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+        </code>
+    </pre>
+
+    <div class="contenitore">
+        <div class="row">
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+        </div>
+    </div>
+
+
+
+    <h2>Step 1: diamo flex al contenitore (flex container)</h2>
+    <p>Nota: se il contenitore non è largo abbastanza, gli elementi si schiacciano!</p>
+    <pre>
+        <code>
+    &lt;div&gt;
+        &lt;div class=&quot;row&quot; style=&quot;display: flex;&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+        </code>
+    </pre>
+
+    <div class="contenitore">
+        <div class="row" style="display: flex;">
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+        </div>
+    </div>
+
+    <h2>Step 3: facciamo andare a capo! (se ci serve)</h2>
+    <p>flex-wrap!</p>
+    <pre>
+        <code>
+    &lt;div&gt;
+        &lt;div class=&quot;row&quot; style=&quot;display: flex; flex-wrap: wrap;&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;card&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+        </code>
+    </pre>
+
+    <div class="contenitore">
+        <div class="row" style="display: flex; flex-wrap: wrap;">
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+        </div>
+    </div>
+
+    <h2>Step 4: che ci facciamo con lo spazio vuoto su ogni riga?</h2>
+    <h3>Ipotesi 1: lo gestiamo, con justify-content</h3>
+
+
+    <div id="justify">
+        <select name="justify">
+            <option value="flex-start">flex-start</option>
+            <option value="flex-end">flex-end</option>
+            <option value="center">center</option>
+            <option value="space-between">space-between</option>
+            <option value="space-around">space-around</option>
+            <option value="space-evenly">space-evenly</option>
+        </select>
+        <div class="contenitore">
+            <div class="row" style="display: flex; flex-wrap: wrap;" id="justify-div">
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <h3>Ipotesi 2: facciamo crescere gli elementi, con grow!</h3>
+    <p>flex-grow (proprietà di ciascun elemento!!!!!)</p>
+
+
+    <div id="grow">
+        <select name="grow">
+            <option value="0">0</option>
+            <option value="1">1</option>
+        </select>
+        <div class="contenitore">
+            <div class="row" style="display: flex; flex-wrap: wrap;"">
+                <div class=" card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+        </div>
+    </div>
+    </div>
+
+    <h2>Step 5: e se gli item non hanno la stessa altezza, come li allineamo su ogni riga?</h2>
+    <p>align-items!</p>
+
+
+    <div id="items">
+        <select name="items">
+            <option value="flex-start">flex-start</option>
+            <option value="flex-end">flex-end</option>
+            <option value="center">center</option>
+            <option value="baseline">baseline</option>
+            <option value="stretch">stretch</option>
+        </select>
+        <div class="contenitore">
+            <div class="row" style="display: flex; flex-wrap: wrap; align-items: flex-start;" id="items-div">
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <h2>Step 6: e se il flex container è piu' alto di tutte le righe? Come gestiamo lo spazio extra?</h2>
+    <p>align-content!</p>
+
+
+    <div id="content">
+        <select name="content">
+            <option value="flex-start">flex-start</option>
+            <option value="flex-end">flex-end</option>
+            <option value="center">center</option>
+            <option value="stretch">stretch</option>
+        </select>
+        <div class="contenitore">
+            <div class="row" style="height: 600px; display: flex; flex-wrap: wrap; align-content: flex-start"
+                id="content-div">
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+                <div class="card"></div>
+            </div>
+        </div>
+    </div>
+
+    <h2>Step 7: magari voglio disporre gli item in ordine inverso nelle righe!</h2>
+    <p>flex-direction: row-reverse!</p>
+
+
+    <div id="row">
+        <select name="content">
+            <option value="row">row</option>
+            <option value="row-reverse">row-reverse</option>
+        </select>
+        <div class="contenitore">
+            <div class="row" style="display: flex; flex-wrap: wrap; align-content: flex-start" id="row-div">
+                <div class="card">1</div>
+                <div class="card">2</div>
+                <div class="card">3</div>
+                <div class="card">4</div>
+                <div class="card">5</div>
+                <div class="card">6</div>
+                <div class="card">7</div>
+            </div>
+        </div>
+    </div>
+
+
+    <h2>Step 8: magari voglio disporre gli item in colonne!</h2>
+    <p>flex-direction: column e column-reverse!</p>
+
+
+    <div id="column">
+        <select name="content">
+            <option value="row">row</option>
+            <option value="column">column</option>
+            <option value="column-reverse">column-reverse</option>
+        </select>
+        <div class="contenitore">
+            <div class="row" style="height: 400px; display: flex; flex-wrap: wrap; align-content: flex-start"
+                id="column-div">
+                <div class="card">1</div>
+                <div class="card">2</div>
+                <div class="card">3</div>
+                <div class="card">4</div>
+                <div class="card">5</div>
+                <div class="card">6</div>
+                <div class="card">7</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector("#justify select").addEventListener("change", (e) => {
+            document.querySelector("#justify-div").style.justifyContent = e.target.value;
+        })
+
+        document.querySelector("#items select").addEventListener("change", (e) => {
+            document.querySelector("#items-div").style.alignItems = e.target.value;
+        })
+
+        document.querySelector("#content select").addEventListener("change", (e) => {
+            document.querySelector("#content-div").style.alignContent = e.target.value;
+        })
+
+        document.querySelector("#row select").addEventListener("change", (e) => {
+            document.querySelector("#row-div").style.flexDirection = e.target.value;
+        })
+
+        document.querySelector("#column select").addEventListener("change", (e) => {
+            document.querySelector("#column-div").style.flexDirection = e.target.value;
+        })
+
+        document.querySelector("#grow select").addEventListener("change", (e) => {
+            document.querySelectorAll("#grow .card").forEach(el => el.style.flexGrow = e.target.value);
+        })
+    </script>
+</body>
+</html>
